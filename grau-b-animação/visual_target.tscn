@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://krpodbw2mf2y"]
+
+[ext_resource type="Script" uid="uid://hc8d3tnc1pmp" path="res://visual_target.gd" id="1_rfb8x"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3yqyl"]
+albedo_color = Color(0.5686275, 0.5764706, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_3yqyl")
+
+[node name="Visual target" type="Node3D" unique_id=278301148]
+script = ExtResource("1_rfb8x")
+health = 100.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=879259104 groups=["Target"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98064995, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=702123080]
+shape = SubResource("CapsuleShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=171486248]
+mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=1388458760]
+radius = 1.54
+carve_navigation_mesh = true

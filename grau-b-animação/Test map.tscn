@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dp31yrygaccuq"]
+
+[ext_resource type="PackedScene" uid="uid://dyn8jhtfu8q2f" path="res://player.tscn" id="1_583c3"]
+[ext_resource type="Script" uid="uid://ihk1mv7nnsfw" path="res://map handler.gd" id="1_rfg5i"]
+[ext_resource type="PackedScene" uid="uid://csb3bkk60ps6k" path="res://enemy.tscn" id="1_xycwn"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_g4v7s"]
+vertices = PackedVector3Array(-17.899185, 0.099999994, -23.406738, -17.899185, 0.099999994, 0.09326172, 1.8508148, 0.099999994, 0.09326172, 1.8508148, 0.099999994, -23.406738)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+cell_height = 0.2
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" unique_id=990491979]
+navigation_mesh = SubResource("NavigationMesh_g4v7s")
+script = ExtResource("1_rfg5i")
+
+[node name="CharacterBody3D" parent="." unique_id=949407770 instance=ExtResource("1_583c3")]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=2098954295]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=147607127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0344925, -0.38061523, -11.703369)
+size = Vector3(20.729385, 0.23876953, 24.406738)
+
+[node name="Enemy" parent="." unique_id=673224021 instance=ExtResource("1_xycwn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6866875, 0.84329534, -14.325238)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1465891517]
+transform = Transform3D(1, 0, 0, 0, 0.6769616, 0.7360183, 0, -0.7360183, 0.6769616, 0, 7.126471, 0)
+
+[connection signal="create_target" from="CharacterBody3D" to="." method="_on_character_body_3d_create_target"]

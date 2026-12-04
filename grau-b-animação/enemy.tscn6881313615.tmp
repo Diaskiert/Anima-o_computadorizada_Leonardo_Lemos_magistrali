@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://csb3bkk60ps6k"]
+
+[ext_resource type="Script" uid="uid://bihtj7exy3xmp" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Script" uid="uid://1x3asolp4tdg" path="res://FSM/Idle state.gd" id="2_4gyqm"]
+[ext_resource type="Script" uid="uid://dfgdsfennwdnq" path="res://FSM/Attack state.gd" id="3_qi2p4"]
+[ext_resource type="Script" uid="uid://dx0px8od4rc1o" path="res://FSM/Patrol state.gd" id="4_iifgy"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_g4v7s"]
+states/Start/position = Vector2(186, 100)
+graph_offset = Vector2(-147.06895, -33)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2ssl1"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_2ssl1")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(7.745117, 1, 15.501404)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=673224021]
+script = ExtResource("1_4gyqm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=284165155]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1210973406]
+tree_root = SubResource("AnimationNodeStateMachine_g4v7s")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2057195507]
+shape = SubResource("CapsuleShape3D_g4v7s")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1672114012]
+debug_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=622314736]
+mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="Vision area" type="Area3D" parent="." unique_id=1221083833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2865921, 1.0461868)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vision area" unique_id=394982522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.131561)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="FSM" type="Node" parent="." unique_id=1413158732]
+script = ExtResource("2_4gyqm")
+
+[node name="NPCIddleState" type="Node" parent="FSM" unique_id=1213091459]
+script = ExtResource("2_4gyqm")
+metadata/_custom_type_script = "uid://1x3asolp4tdg"
+
+[node name="attack_state" type="Node" parent="FSM" unique_id=134110058 groups=["Player"]]
+script = ExtResource("3_qi2p4")
+metadata/_custom_type_script = "uid://dfgdsfennwdnq"
+
+[node name="NPCPatrolState" type="Node" parent="FSM" unique_id=1255783816]
+script = ExtResource("4_iifgy")
+metadata/_custom_type_script = "uid://dx0px8od4rc1o"
+
+[connection signal="body_entered" from="Vision area" to="FSM/NPCIddleState" method="_on_vision_area_body_entered"]
+[connection signal="endIdle" from="FSM/NPCIddleState" to="FSM/NPCIddleState" method="_on_end_idle"]

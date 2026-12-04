@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dyn8jhtfu8q2f"]
+
+[ext_resource type="Script" uid="uid://cprcv5blub8yf" path="res://player.gd" id="1_4flbx"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=949407770]
+script = ExtResource("1_4flbx")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1898002872]
+transform = Transform3D(1, 0, 0, 0, 0.4322707, 0.9017439, 0, -0.9017439, 0.4322707, 0, 0.8556432, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1431648393]
