@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://km4qd0uobv1h"]
+
+[ext_resource type="PackedScene" uid="uid://dy3acoour2hai" path="res://Car _3.glb" id="1_7822p"]
+[ext_resource type="Script" uid="uid://c6jiikaff0uov" path="res://car.gd" id="2_uoj53"]
+
+[node name="Car" unique_id=1781929412 instance=ExtResource("1_7822p")]
+script = ExtResource("2_uoj53")
+
+[node name="Cube" parent="." index="0" unique_id=184475134 groups=["Car"]]

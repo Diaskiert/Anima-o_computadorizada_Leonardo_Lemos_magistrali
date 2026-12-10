@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dgst61pbgmdwf"]
+
+[ext_resource type="Script" uid="uid://ssyv0t1ypfja" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://c2ac4bg1dptxc" path="res://Audio visualizer.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://bstsumru8qn3t" path="res://los-angeles-downtown-buildings-night.jpg" id="2_lquwl"]
+[ext_resource type="AudioStream" uid="uid://dwy3uv1ls3j8b" path="res://Hazelwood - Reflection (freetouse.com).mp3" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dne3e8vw6qlmr" path="res://highway.tscn" id="4_1bvp3"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7mycd"]
+panorama = ExtResource("2_lquwl")
+
+[sub_resource type="Sky" id="Sky_1bvp3"]
+sky_material = SubResource("PanoramaSkyMaterial_7mycd")
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 2
+sky = SubResource("Sky_1bvp3")
+volumetric_fog_enabled = true
+
+[node name="Main" type="Node3D" unique_id=1801721474]
+script = ExtResource("1_0xm2m")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1401704536]
+environment = SubResource("Environment_g4v7s")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1898392316]
+stream = ExtResource("3_lquwl")
+volume_db = -26.456
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=101285783]
+transform = Transform3D(1, 0, 0, 0, 0.9673904, 0.25328988, 0, -0.25328988, 0.9673904, 0, 1.2456986, 4.0069046)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1370196729]
+transform = Transform3D(1, 0, 0, 0, 0.8695892, 0.4937759, 0, -0.4937759, 0.8695892, 0, 5.399072, 0)
+light_color = Color(0.19581422, 0.00028262378, 0.8200521, 1)
+light_energy = 3.762
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=915972680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7537842, -1.0446434, 0)
+size = Vector3(11.707764, 1, 8.173584)
+
+[node name="bass visualizer" parent="." unique_id=217475140 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -3.4601908, -0.17708236, -1.4053836)
+Channel_name = "bass"
+
+[node name="mids visualizer" parent="." unique_id=1915375319 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -1.1890643, -0.17751932, -1.0996916)
+Channel_name = "bass"
+
+[node name="high_mid_visualizer" parent="." unique_id=751263916 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 1.1276283, -0.17751932, -1.0996916)
+Channel_name = "bass"
+
+[node name="treble_visualizer" parent="." unique_id=2041148132 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 3.2638721, -0.17751932, -1.5855906)
+Channel_name = "bass"
+
+[node name="Timer" type="Timer" parent="." unique_id=1372947077]
+wait_time = 0.2
+
+[node name="Highway_left_to_right" parent="." unique_id=1718116553 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.6498833, -0.358402, 1.5839934)
+
+[node name="Highway_right_to_left" parent="." unique_id=719374184 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(-0.8, 0, -1.2079664e-07, 0, 0.8, 0, 1.2079664e-07, 0, -0.8, 0.67315805, -0.358402, 2.977219)
+
+[connection signal="change_color" from="." to="bass visualizer" method="_on_main_change_color"]
+[connection signal="change_color" from="." to="Highway_left_to_right" method="_on_main_change_color"]
+[connection signal="change_size" from="." to="bass visualizer" method="_on_main_change_size"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

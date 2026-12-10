@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://dne3e8vw6qlmr"]
+
+[ext_resource type="PackedScene" uid="uid://cbpajjipt7vmp" path="res://Highway.glb" id="1_htopo"]
+[ext_resource type="PackedScene" uid="uid://km4qd0uobv1h" path="res://car.tscn" id="2_mdx7g"]
+[ext_resource type="Script" uid="uid://cw7v0gbaaenug" path="res://highway.gd" id="2_pu04k"]
+
+[sub_resource type="Animation" id="Animation_mdx7g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Car:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-3.4640296, 1.2805597, 0.107406914)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Car:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Car2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.502192, 1.2743747, 0.47607708)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Car2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.553343, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Car2:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Car3:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5183983, 1.2805597, 0.4523214)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Car3:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5565397, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Car3:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_pu04k"]
+resource_name = "car loop"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Car:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.25, 2, 2.5, 2.87, 3, 3.21, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-3.4640296, 1.2805597, 0.107406914), Vector3(-1.1714483, 1.2805597, 0.07182813), Vector3(-0.7431247, 1.244844, 0.06310603), Vector3(0.54184663, 0.8445878, 0.036939733), Vector3(1.3343914, 0.5860082, 0.042544603), Vector3(1.9208739, 0.43222147, 0.04669221), Vector3(2.1269355, 0.3905399, 0.04814948), Vector3(2.6601455, 0.33568865, 0.049927205), Vector3(4.6660314, 0.26257753, 0.05661483)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Car:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.25, 2, 2.5, 2.87, 3, 3.21, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0), Vector3(0, -1.5707964, 0), Vector3(-0.2130669, -1.5707964, 9.546065e-09), Vector3(-0.31124085, -1.5707964, 1.4061792e-08), Vector3(-0.2785741, -1.5693363, 0.011746088), Vector3(-0.2189283, -1.568265, 0.02045758), Vector3(-0.15549818, -1.5679106, 0.023627797), Vector3(-0.03030278, -1.5680243, 0.023249341), Vector3(-0.042471886, -1.5683424, 0.020476922)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Car2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.54, 1, 1.6, 2, 2.9333332, 3.1933331, 3.2333333, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.5183983, 1.2805597, 0.4523214), Vector3(-0.48237854, 1.1612668, 0.43031314), Vector3(0.39933193, 0.8810296, 0.41901404), Vector3(1.6340327, 0.50849813, 0.42317483), Vector3(2.457176, 0.3560805, 0.42530704), Vector3(4.081304, 0.30735034, 0.46021745), Vector3(4.9634786, 0.2912321, 0.45657814), Vector3(-3.4640296, 1.2805597, 0.4810264), Vector3(-1.5183983, 1.2805597, 0.4523214)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Car2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.54, 1, 1.6, 2, 2.9333332, 3.1933331, 3.2333333, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -1.5565397, 0), Vector3(-0.2883448, -1.5640931, -0.0005990467), Vector3(-0.37158865, -1.5707964, 1.7033974e-08), Vector3(-0.25464916, -1.5707964, 1.1938474e-08), Vector3(-0.029989172, -1.5707964, 1.923871e-09), Vector3(-0.067689896, -1.5679388, 0.02388145), Vector3(-0.05861141, -1.5680841, 0.02265582), Vector3(0, -1.5707964, 0), Vector3(0, -1.5565397, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Car2:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.2, 3.2666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Car3:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.8699999, 1, 1.21, 2, 2.0833, 3.0833333, 3.3333333, 3.5078459),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.54184663, 0.8445878, 0.036939733), Vector3(1.3343914, 0.5860082, 0.042544603), Vector3(1.9208739, 0.43222147, 0.04669221), Vector3(2.1269355, 0.3905399, 0.04814948), Vector3(2.6601455, 0.33568865, 0.049927205), Vector3(4.6660314, 0.26257753, 0.05661483), Vector3(-3.4640296, 1.2805597, 0.107406914), Vector3(-1.1714483, 1.2805597, 0.07182813), Vector3(-0.7431247, 1.244844, 0.06310603), Vector3(-0.40675914, 1.1400694, 0.056256503)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Car3:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.8699999, 1, 1.21, 2, 2.0833333, 3.0833333, 3.3333333, 3.5078459),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.31124085, -1.5707964, 1.4061792e-08), Vector3(-0.2785741, -1.5693363, 0.011746088), Vector3(-0.2189283, -1.568265, 0.02045758), Vector3(-0.15549818, -1.5679106, 0.023627797), Vector3(-0.03030278, -1.5680243, 0.023249341), Vector3(-0.042471886, -1.5683424, 0.020476922), Vector3(0, -1.5707964, 0), Vector3(0, -1.5707964, 0), Vector3(-0.2130669, -1.5707964, 9.546065e-09), Vector3(-0.27049223, -1.5707964, 1.216704e-08)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Car3:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2, 2.0833),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cmgr2"]
+_data = {
+&"RESET": SubResource("Animation_mdx7g"),
+&"car loop": SubResource("Animation_pu04k")
+}
+
+[node name="Highway" unique_id=1718116553 instance=ExtResource("1_htopo")]
+script = ExtResource("2_pu04k")
+
+[node name="Car" parent="." index="0" unique_id=1781929412 groups=["Car"] instance=ExtResource("2_mdx7g")]
+transform = Transform3D(-4.371139e-09, 0, -0.09999999, 0, 0.10000001, 0, 0.10000001, 0, -4.371138e-09, -3.4640296, 1.2805597, 0.107406914)
+
+[node name="Car2" parent="." index="1" unique_id=958688916 groups=["Car"] instance=ExtResource("2_mdx7g")]
+transform = Transform3D(0.001745238, 0, -0.09998475, 0, 0.1, 0, 0.09998475, 0, 0.001745238, -1.502192, 1.2743747, 0.47607708)
+
+[node name="Car3" parent="." index="2" unique_id=481160214 groups=["Car"] instance=ExtResource("2_mdx7g")]
+transform = Transform3D(0.0014256187, 0, -0.09998984, 0, 0.10000002, 0, 0.09998982, 0, 0.001425619, -1.5183983, 1.2805597, 0.4523214)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="4" unique_id=1816608118]
+libraries/ = SubResource("AnimationLibrary_cmgr2")
